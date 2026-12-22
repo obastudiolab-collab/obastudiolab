@@ -476,6 +476,34 @@ html, body { height: 100% !important; overflow: hidden !important; margin: 0 !im
 }
 .oba-page img.oba-bg-layer { width: 100% !important; height: 100% !important; max-width: none !important; object-fit: cover; object-position: center; }
 /* /seo-build */
+
+/* -------- NAVIDAD Y REYES 2026 (18 dic – 6 ene) — botón «Regala oba-» --------
+   Se muestra solo entre las fechas de OBA_XMAS (JS); vista previa con ?navidad=1.
+   Para retirarlo del todo: borrar este bloque, el <a id="oba-xmas"> y OBA_XMAS. */
+.oba-page .oba-xmas {
+  position: fixed;
+  bottom: 118px; left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: inline-flex; align-items: center; gap: 10px;
+  color: #fff !important;
+  text-decoration: none !important;
+  font-family: 'Archivo', sans-serif !important;
+  font-size: 11px !important;
+  letter-spacing: 0.22em;
+  white-space: nowrap;
+  padding: 9px 18px;
+  border: 1px solid rgba(184,148,111,0.75);
+  border-radius: 999px;
+  background: rgba(20,17,16,0.35);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+.oba-page .oba-xmas[hidden] { display: none !important; }
+.oba-page .oba-xmas:hover { background: rgba(184,148,111,0.28); border-color: #b8946f; }
+.oba-page .oba-xmas svg { width: 11px; height: 11px; flex: none; color: #b8946f; }
+@media (max-width: 700px) { .oba-page .oba-xmas { bottom: 108px; font-size: 10px !important; letter-spacing: 0.18em; padding: 8px 15px; } }
+
 </style>
 
 <div class="oba-page">
@@ -523,9 +551,25 @@ html, body { height: 100% !important; overflow: hidden !important; margin: 0 !im
     </nav>
   </main>
 
+  <a href="/tienda" class="oba-xmas" id="oba-xmas" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5l2.2 8.3 8.3 2.2-8.3 2.2L12 22.5l-2.2-8.3L1.5 12l8.3-2.2z"/></svg><span data-i18n="xmas_home">REGALA OBA- ESTA NAVIDAD</span></a>
   <a href="/reservar" class="oba-reserve-btn" data-i18n="btn_reservar">RESERVAR</a>
 </div>
 
+<script>
+// NAVIDAD Y REYES 2026 — botón «Regala oba-» de la portada.
+var OBA_XMAS = {
+  start: Date.parse('2026-12-18T00:00:00+01:00'),
+  end: Date.parse('2027-01-07T00:00:00+01:00')
+};
+function obaXmasOn() {
+  var now = Date.now();
+  return (now >= OBA_XMAS.start && now < OBA_XMAS.end) || /[?&]navidad=1(&|$)/.test(window.location.search);
+}
+(function () {
+  var el = document.getElementById('oba-xmas');
+  if (el && obaXmasOn()) el.hidden = false;
+})();
+</script>
 <script>
 // ============================================================
 // MOTOR DE TRADUCCIÓN ES/EN — cada página lleva su propia copia.
@@ -538,6 +582,7 @@ window.OBA_TRANSLATIONS = window.OBA_TRANSLATIONS || {
     menu_reserva: "RESERVA", menu_contacto: "CONTACTO", menu_tienda: "TIENDA",
     nav_restaurante: "RESTAURANTE", nav_entorno: "ENTORNO", nav_nosotros: "NOSOTROS",
     btn_reservar: "RESERVAR",
+    xmas_home: "REGALA OBA- ESTA NAVIDAD",
     aria_menu: "Abrir menú", aria_lang: "Seleccionar idioma"
   },
   en: {
@@ -545,6 +590,7 @@ window.OBA_TRANSLATIONS = window.OBA_TRANSLATIONS || {
     menu_reserva: "BOOK", menu_contacto: "CONTACT", menu_tienda: "SHOP",
     nav_restaurante: "RESTAURANT", nav_entorno: "SURROUNDINGS", nav_nosotros: "ABOUT US",
     btn_reservar: "BOOK NOW",
+    xmas_home: "GIVE OBA- THIS CHRISTMAS",
     aria_menu: "Open menu", aria_lang: "Select language"
   }
 };

@@ -912,6 +912,14 @@ html, body { margin: 0 !important; padding: 0 !important; background: #fae1c0 !i
 .oba-bf-mesa { flex-basis: 100%; margin-top: 6px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.18); color: rgba(255,255,255,0.85); }
 .oba-bf-mesa a { font-weight: 700; letter-spacing: 0.1em; color: #fff !important; text-decoration: underline !important; text-underline-offset: 3px; margin-left: 6px; white-space: nowrap; }
 @media (max-width: 600px) { .oba-bf { font-size: 13px; padding: 14px 16px; margin-bottom: 32px; } }
+
+/* -------- NAVIDAD Y REYES 2026 (18 dic – 6 ene) — franja «Regala oba-» --------
+   Usa los estilos de .oba-bf. Se muestra sola entre las fechas de OBA_XMAS (JS);
+   vista previa con ?navidad=1. Para retirarla: borrar este bloque, el <div id="oba-xmas"> y OBA_XMAS. */
+.oba-xmas { border-top: 2px solid #b8946f; }
+.oba-xmas .oba-bf-kicker { color: #d9bfa0; }
+.oba-xmas .oba-bf-kicker svg { width: 11px; height: 11px; margin-right: 8px; vertical-align: -1px; color: #b8946f; }
+
 </style>
 
 <div class="oba-page">
@@ -947,6 +955,11 @@ html, body { margin: 0 !important; padding: 0 !important; background: #fae1c0 !i
   </header>
 
   <section class="oba-tienda-hero">
+    <div class="oba-bf oba-xmas" id="oba-xmas" hidden>
+      <span class="oba-bf-kicker"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5l2.2 8.3 8.3 2.2-8.3 2.2L12 22.5l-2.2-8.3L1.5 12l8.3-2.2z"/></svg><span data-i18n="xmas_kicker">NAVIDAD Y REYES</span></span>
+      <span class="oba-bf-text" data-i18n="xmas_text">Regala una mesa con Estrella Michelin.</span>
+      <span class="oba-bf-note" data-i18n="xmas_note">Llega al instante por email, en PDF y listo para regalar · Se canjea durante 6 meses</span>
+    </div>
     <div class="oba-bf" id="oba-bf" hidden>
       <span class="oba-bf-kicker">BLACK FRIDAY</span>
       <span class="oba-bf-text" data-i18n="bf_text">10 % en todos los bonos y experiencias con el código</span>
@@ -1050,7 +1063,10 @@ window.OBA_TRANSLATIONS = window.OBA_TRANSLATIONS || {
     bf_text: "10 % en todos los bonos y experiencias con el código",
     bf_note: "Del 23 al 30 de noviembre · Se aplica solo al finalizar la compra",
     bf_mesa: "Y si vienes a comer o cenar del miércoles 25 al domingo 29, 10 % en tu mesa: se descuenta en el restaurante al pagar.",
-    bf_reservar: "RESERVAR MESA"
+    bf_reservar: "RESERVAR MESA",
+    xmas_kicker: "NAVIDAD Y REYES",
+    xmas_text: "Regala una mesa con Estrella Michelin.",
+    xmas_note: "Llega al instante por email, en PDF y listo para regalar · Se canjea durante 6 meses"
   },
   en: {
     menu_reserva: "BOOK", menu_contacto: "CONTACT", menu_tienda: "SHOP",
@@ -1073,7 +1089,10 @@ window.OBA_TRANSLATIONS = window.OBA_TRANSLATIONS || {
     bf_text: "10% off all vouchers and experiences with code",
     bf_note: "23–30 November · Applied automatically at checkout",
     bf_mesa: "Dining with us Wednesday 25 to Sunday 29? 10% off your table, deducted at the restaurant when you pay.",
-    bf_reservar: "BOOK A TABLE"
+    bf_reservar: "BOOK A TABLE",
+    xmas_kicker: "CHRISTMAS GIFTS",
+    xmas_text: "Give a table at a Michelin-starred restaurant.",
+    xmas_note: "Delivered instantly by email as a ready-to-give PDF · Valid for 6 months"
   }
 };
 
@@ -1537,6 +1556,19 @@ function obaBfShow() {
   var preview = /[?&]bf=1(&|$)/.test(window.location.search);
   if (el && (obaBfActive() || preview)) el.hidden = false;
 }
+// NAVIDAD Y REYES 2026 — franja #oba-xmas (18/12 – 6/1). Vista previa: ?navidad=1
+var OBA_XMAS = {
+  start: Date.parse('2026-12-18T00:00:00+01:00'),
+  end: Date.parse('2027-01-07T00:00:00+01:00')
+};
+function obaXmasOn() {
+  var now = Date.now();
+  return (now >= OBA_XMAS.start && now < OBA_XMAS.end) || /[?&]navidad=1(&|$)/.test(window.location.search);
+}
+function obaXmasShow() {
+  var el = document.getElementById('oba-xmas');
+  if (el && obaXmasOn()) el.hidden = false;
+}
 function obaBuildCheckoutUrl() {
   var cart = obaLoadCart();
   if (!cart.length) return null;
@@ -1549,6 +1581,7 @@ function obaBuildCheckoutUrl() {
 function obaInitTienda() {
   if (!document.getElementById('oba-tienda-grid-bono')) return;
   obaBfShow();
+  obaXmasShow();
   obaRenderProducts();
   obaRenderCart();
 
