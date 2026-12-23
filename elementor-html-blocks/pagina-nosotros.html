@@ -287,6 +287,81 @@ html, body { margin: 0 !important; padding: 0 !important; background: #fae1c0 !i
 .oba-page .oba-press-extra:hover { opacity: 0.6; }
 .oba-page .oba-press-extra .oba-press-detail { font-size: 12px !important; }
 
+/* -------- Newsletter (Mailchimp: formulario "Newsletter - OBA", etiqueta OBA) -------- */
+.oba-page .oba-newsletter {
+  border-top: 1px solid rgba(26,26,26,0.12);
+  padding: 80px 24px 90px;
+  text-align: center;
+  scroll-margin-top: 24px;
+}
+.oba-page .oba-newsletter h2 {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.18em;
+  color: #1a1a1a !important;
+  margin: 0 0 24px;
+}
+.oba-page .oba-newsletter-text {
+  max-width: 480px;
+  margin: 0 auto 36px;
+  font-size: 16px !important;
+  line-height: 1.8;
+  color: #2a2a2a !important;
+}
+.oba-page .oba-newsletter-form { max-width: 640px; margin: 0 auto; }
+.oba-page .oba-newsletter-fields { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 20px; align-items: end; }
+.oba-page .oba-newsletter-field { text-align: left; }
+.oba-page .oba-newsletter-field label {
+  display: block;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #1a1a1a !important;
+  margin: 0 0 4px;
+}
+.oba-page .oba-newsletter-field input {
+  display: block;
+  width: 100% !important;
+  height: 46px;
+  margin: 0;
+  padding: 0 2px !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(26,26,26,0.5) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-family: inherit !important;
+  font-size: 16px !important;
+  color: #1a1a1a !important;
+}
+.oba-page .oba-newsletter-field input:focus { outline: none; border-bottom: 2px solid #9d7759 !important; }
+.oba-page button.oba-newsletter-btn {
+  height: 46px;
+  padding: 0 28px;
+  border-radius: 0;
+  font-family: inherit !important;
+  cursor: pointer;
+}
+.oba-page button.oba-newsletter-btn:focus-visible { outline: 2px solid #1a1a1a; outline-offset: 3px; }
+.oba-page .oba-newsletter-consent {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+  margin: 28px 0 0;
+  font-size: 13px !important;
+  line-height: 1.6;
+  color: #2a2a2a !important;
+  text-align: left;
+  cursor: pointer;
+}
+.oba-page .oba-newsletter-consent input { flex: none; width: 18px; height: 18px; margin: 1px 0 0; accent-color: #9d7759; }
+.oba-page .oba-newsletter-consent a { color: inherit !important; text-decoration: underline !important; }
+.oba-page .oba-newsletter-hp { position: absolute; left: -5000px; }
+@media (max-width: 700px) {
+  .oba-page .oba-newsletter { padding: 60px 24px 70px; }
+  .oba-page .oba-newsletter-fields { grid-template-columns: 1fr; gap: 24px; }
+}
+
 /* -------- Info -------- */
 .oba-page .oba-nosotros-info {
   border-top: 1px solid rgba(26,26,26,0.12);
@@ -611,6 +686,31 @@ html, body { margin: 0 !important; padding: 0 !important; background: #fae1c0 !i
   </div>
 
 
+  <!-- NEWSLETTER: envía a Mailchimp. "tags" 12432087 = etiqueta OBA de la audiencia Grupo Cañitas. -->
+  <section class="oba-newsletter" id="newsletter">
+    <h2 data-i18n="nl_titulo">NEWSLETTER</h2>
+    <p class="oba-newsletter-text" data-i18n="nl_texto">Novedades de temporada, Raw Season y eventos especiales de oba-, en tu correo.</p>
+    <form class="oba-newsletter-form" action="https://hotelcanitasmaite.us12.list-manage.com/subscribe/post?u=603526234ec965e9552144d6a&amp;id=917f08f69c&amp;f_id=00316ce9f0" method="post" target="_blank">
+      <div class="oba-newsletter-fields">
+        <div class="oba-newsletter-field">
+          <label for="oba-nl-nombre" data-i18n="nl_nombre">Nombre (opcional)</label>
+          <input type="text" name="FNAME" id="oba-nl-nombre" autocomplete="given-name">
+        </div>
+        <div class="oba-newsletter-field">
+          <label for="oba-nl-email" data-i18n="nl_email">Correo electrónico</label>
+          <input type="email" name="EMAIL" id="oba-nl-email" autocomplete="email" required>
+        </div>
+        <button type="submit" name="subscribe" value="Subscribe" class="oba-btn-outline oba-newsletter-btn" data-i18n="nl_boton">SUSCRIBIRME</button>
+      </div>
+      <label class="oba-newsletter-consent">
+        <input type="checkbox" required>
+        <span><span data-i18n="nl_acepto">Quiero recibir la newsletter de oba- y acepto la</span> <a href="/politica-privacidad" target="_blank" rel="noopener" data-i18n="nl_privacidad">política de privacidad</a>.</span>
+      </label>
+      <input type="hidden" name="tags" value="12432087">
+      <div class="oba-newsletter-hp" aria-hidden="true"><input type="text" name="b_603526234ec965e9552144d6a_917f08f69c" tabindex="-1" autocomplete="off" value=""></div>
+    </form>
+  </section>
+
   <section class="oba-nosotros-info" id="contacto">
     <p class="oba-info-row"><span class="oba-info-label" data-i18n="info_label_info">Info:</span> <a class="oba-info-value" href="mailto:info.restauranteoba@gmail.com">info.restauranteoba@gmail.com</a></p>
     <p class="oba-info-row"><span class="oba-info-label" data-i18n="info_label_reservas">Reservas:</span> <a class="oba-info-value" href="tel:+34604962117">+34 604 962 117</a></p>
@@ -669,6 +769,10 @@ window.OBA_TRANSLATIONS = window.OBA_TRANSLATIONS || {
     press_4_name: "The Best Chef Awards",
     press_4_detail: "Un Cuchillo — Javier Sanz & Juan Sahuquillo",
     press_extra_1: "Casa Real de España — Menú servido a S.M. el Rey Felipe VI",
+    nl_titulo: "NEWSLETTER",
+    nl_texto: "Novedades de temporada, Raw Season y eventos especiales de oba-, en tu correo.",
+    nl_nombre: "Nombre (opcional)", nl_email: "Correo electrónico", nl_boton: "SUSCRIBIRME",
+    nl_acepto: "Quiero recibir la newsletter de oba- y acepto la", nl_privacidad: "política de privacidad",
     info_label_info: "Info:",
     info_label_reservas: "Reservas:",
     info_label_prensa: "Prensa:"
@@ -696,6 +800,10 @@ window.OBA_TRANSLATIONS = window.OBA_TRANSLATIONS || {
     press_4_name: "The Best Chef Awards",
     press_4_detail: "One Knife — Javier Sanz & Juan Sahuquillo",
     press_extra_1: "Spanish Royal Household — Menu served to H.M. King Felipe VI",
+    nl_titulo: "NEWSLETTER",
+    nl_texto: "Seasonal news, Raw Season and special events at oba-, straight to your inbox.",
+    nl_nombre: "First name (optional)", nl_email: "Email", nl_boton: "SUBSCRIBE",
+    nl_acepto: "I want to receive the oba- newsletter and I accept the", nl_privacidad: "privacy policy",
     info_label_info: "Info:",
     info_label_reservas: "Reservations:",
     info_label_prensa: "Press:"
